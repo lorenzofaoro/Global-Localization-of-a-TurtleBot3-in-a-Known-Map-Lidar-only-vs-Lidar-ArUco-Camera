@@ -143,7 +143,7 @@ dedicated GPU.
 
    ```bash
    mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
-   git clone https://github.com/lorenzofaoro/<repository-name>.git robot_localizer
+   git clone https://github.com/lorenzofaoro/Global-Localization-of-a-TurtleBot3-in-a-Known-Map-Lidar-only-vs-Lidar-ArUco-Camera.git robot_localizer
    cd ~/ros2_ws && colcon build --symlink-install --packages-select robot_localizer
    source install/setup.bash
    ```
