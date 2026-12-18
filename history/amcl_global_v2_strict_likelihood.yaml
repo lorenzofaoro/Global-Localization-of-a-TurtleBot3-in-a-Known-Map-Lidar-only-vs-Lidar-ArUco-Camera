@@ -1,0 +1,25 @@
+# Parametri AMCL modificati per la localizzazione globale.
+# Vengono sovrascritti a quelli di default di Nav2 (nav2_bringup/params/nav2_params.yaml)
+# dal launch file random_spawn.launch.py.
+amcl:
+  ros__parameters:
+    # Piu' particelle: all'inizio devono coprire tutta la stanza (default 2000 / 500)
+    max_particles: 8000
+    min_particles: 1000
+    # Recupero: inietta particelle casuali quando la stima peggiora,
+    # cosi' AMCL puo' uscire da un'ipotesi sbagliata (default 0.0 = disattivato)
+    recovery_alpha_slow: 0.001
+    recovery_alpha_fast: 0.1
+    # Aggiornamenti piu' frequenti durante la rotazione (default 0.2 rad / 0.25 m)
+    update_min_a: 0.1
+    update_min_d: 0.1
+    # Piu' raggi laser usati per pesare le particelle (default 60)
+    max_beams: 180
+    # Modello del laser piu' severo (default z_hit 0.5, z_rand 0.5, sigma_hit 0.2):
+    # un raggio che non corrisponde alla mappa pesa di piu', quindi l'ipotesi
+    # sbagliata (es. l'angolo opposto) perde peso piu' in fretta.
+    z_hit: 0.8
+    z_rand: 0.2
+    sigma_hit: 0.1
+    # Portata reale del lidar del TurtleBot3 (default 100.0)
+    laser_max_range: 3.5

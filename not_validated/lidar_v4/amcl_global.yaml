@@ -1,0 +1,41 @@
+# Parametri di Nav2 modificati (AMCL per la localizzazione globale, tolleranza di arrivo).
+# Vengono sovrascritti a quelli di default di Nav2 (nav2_bringup/params/nav2_params.yaml)
+# dal launch file random_spawn.launch.py.
+amcl:
+  ros__parameters:
+    # Piu' particelle: all'inizio devono coprire tutta la stanza (default 2000 / 500)
+    max_particles: 8000
+    min_particles: 1000
+    # Recupero: inietta particelle casuali quando la stima peggiora,
+    # cosi' AMCL puo' uscire da un'ipotesi sbagliata (default 0.0 = disattivato)
+    recovery_alpha_slow: 0.001
+    recovery_alpha_fast: 0.1
+    # Aggiornamenti piu' frequenti durante la rotazione (default 0.2 rad / 0.25 m)
+    update_min_a: 0.1
+    update_min_d: 0.1
+    # Modello del laser "beam" (default "likelihood_field").
+    # Il likelihood_field guarda solo quanto ogni punto del lidar e' vicino a un
+    # ostacolo della mappa: un punto che cade DENTRO un ostacolo pieno ha punteggio
+    # perfetto. Cosi' l'arco del cilindro "sta dentro" il box rosso e l'angolo
+    # sbagliato sembra giusto. Il modello beam invece traccia ogni raggio sulla mappa
+    # e confronta la distanza prevista con quella misurata: un arco al posto di una
+    # faccia piatta, o un raggio che "passa attraverso" un ostacolo, viene penalizzato.
+    laser_model_type: "beam"
+    # Il beam e' piu' pesante da calcolare: meno raggi (default 60)
+    max_beams: 60
+    # Pesi del modello beam (la somma deve fare 1)
+    z_hit: 0.8
+    z_short: 0.05
+    z_max: 0.05
+    z_rand: 0.1
+    sigma_hit: 0.1
+    lambda_short: 0.1
+    # Portata reale del lidar del TurtleBot3 (default 100.0)
+    laser_max_range: 3.5
+
+# Tolleranza di arrivo al goal (default 0.25 m): Nav2 considera il goal raggiunto
+# appena il robot e' entro questa distanza, quindi con 0.25 m si fermava anche a 20 cm.
+controller_server:
+  ros__parameters:
+    general_goal_checker:
+      xy_goal_tolerance: 0.10

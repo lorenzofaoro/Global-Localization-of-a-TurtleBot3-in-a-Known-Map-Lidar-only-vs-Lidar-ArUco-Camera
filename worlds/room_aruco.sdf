@@ -1,0 +1,311 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <world name="room">
+    <physics name="1ms" type="ignored"><max_step_size>0.003</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <light type="directional" name="sun"><cast_shadows>true</cast_shadows><pose>0 0 10 0 0 0</pose><diffuse>0.8 0.8 0.8 1</diffuse><direction>-0.5 0.1 -0.9</direction></light>
+    <model name="ground_plane"><static>true</static><link name="link">
+      <collision name="c"><geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry></collision>
+      <visual name="v"><geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+    </link></model>
+    <model name="room"><static>true</static>
+      <link name="wall_n"><pose>0 3.05 0.4 0 0 0</pose>
+        <collision name="c"><geometry><box><size>6.2 0.1 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.2 0.1 0.8</size></box></geometry></visual></link>
+      <link name="wall_s"><pose>0 -3.05 0.4 0 0 0</pose>
+        <collision name="c"><geometry><box><size>6.2 0.1 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.2 0.1 0.8</size></box></geometry></visual></link>
+      <link name="wall_e"><pose>3.05 0 0.4 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.1 6.0 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.1 6.0 0.8</size></box></geometry></visual></link>
+      <link name="wall_w"><pose>-3.05 0 0.4 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.1 6.0 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.1 6.0 0.8</size></box></geometry></visual></link>
+      <link name="box_big"><pose>1.6 1.7 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>1.2 0.6 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.2 0.6 0.5</size></box></geometry><material><diffuse>0.8 0.2 0.2 1</diffuse></material></visual></link>
+      <link name="cylinder"><pose>-1.6 1.2 0.25 0 0 0</pose>
+        <collision name="c"><geometry><cylinder><radius>0.35</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="v"><geometry><cylinder><radius>0.35</radius><length>0.5</length></cylinder></geometry><material><diffuse>0.2 0.6 0.2 1</diffuse></material></visual></link>
+      <link name="bar"><pose>-1.2 -1.6 0.25 0 0 0.6</pose>
+        <collision name="c"><geometry><box><size>1.5 0.3 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.5 0.3 0.5</size></box></geometry><material><diffuse>0.2 0.2 0.8 1</diffuse></material></visual></link>
+      <link name="l_a"><pose>1.9 -1.2 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>1.0 0.25 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.0 0.25 0.5</size></box></geometry><material><diffuse>0.9 0.7 0.1 1</diffuse></material></visual></link>
+      <link name="l_b"><pose>1.525 -1.75 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.25 0.85 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.25 0.85 0.5</size></box></geometry><material><diffuse>0.9 0.7 0.1 1</diffuse></material></visual></link>
+    </model>
+    <model name="aruco_0_NE"><static>true</static>
+      <pose>2.8550 2.8550 0.42 0 0 -2.356194</pose>
+      <link name="link">
+        <visual name="white">
+          <geometry><box><size>0.01 0.400 0.400</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.5 0.5 0.5 1</emissive></material>
+        </visual>
+        <visual name="b0">
+          <pose>0.0060 0.0000 0.1250 0 0 0</pose>
+          <geometry><box><size>0.002 0.3020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b1">
+          <pose>0.0060 -0.1250 0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b2">
+          <pose>0.0060 -0.0250 0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b3">
+          <pose>0.0060 0.1250 0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b4">
+          <pose>0.0060 -0.1000 0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.1020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b5">
+          <pose>0.0060 0.0250 0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b6">
+          <pose>0.0060 0.1250 0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b7">
+          <pose>0.0060 -0.0750 -0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.1520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b8">
+          <pose>0.0060 0.1250 -0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b9">
+          <pose>0.0060 -0.0750 -0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.1520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b10">
+          <pose>0.0060 0.1000 -0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.1020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b11">
+          <pose>0.0060 0.0000 -0.1250 0 0 0</pose>
+          <geometry><box><size>0.002 0.3020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="aruco_1_NW"><static>true</static>
+      <pose>-2.8550 2.8550 0.42 0 0 -0.785398</pose>
+      <link name="link">
+        <visual name="white">
+          <geometry><box><size>0.01 0.400 0.400</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.5 0.5 0.5 1</emissive></material>
+        </visual>
+        <visual name="b0">
+          <pose>0.0060 0.0000 0.1250 0 0 0</pose>
+          <geometry><box><size>0.002 0.3020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b1">
+          <pose>0.0060 0.0000 0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.3020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b2">
+          <pose>0.0060 -0.1250 0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b3">
+          <pose>0.0060 0.1250 0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b4">
+          <pose>0.0060 -0.1250 -0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b5">
+          <pose>0.0060 0.0000 -0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.1020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b6">
+          <pose>0.0060 0.1250 -0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b7">
+          <pose>0.0060 -0.1250 -0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b8">
+          <pose>0.0060 -0.0250 -0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b9">
+          <pose>0.0060 0.1000 -0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.1020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b10">
+          <pose>0.0060 0.0000 -0.1250 0 0 0</pose>
+          <geometry><box><size>0.002 0.3020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="aruco_2_SW"><static>true</static>
+      <pose>-2.8550 -2.8550 0.42 0 0 0.785398</pose>
+      <link name="link">
+        <visual name="white">
+          <geometry><box><size>0.01 0.400 0.400</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.5 0.5 0.5 1</emissive></material>
+        </visual>
+        <visual name="b0">
+          <pose>0.0060 0.0000 0.1250 0 0 0</pose>
+          <geometry><box><size>0.002 0.3020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b1">
+          <pose>0.0060 -0.0750 0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.1520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b2">
+          <pose>0.0060 0.1250 0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b3">
+          <pose>0.0060 -0.0750 0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.1520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b4">
+          <pose>0.0060 0.1250 0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b5">
+          <pose>0.0060 -0.0750 -0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.1520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b6">
+          <pose>0.0060 0.1000 -0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.1020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b7">
+          <pose>0.0060 -0.1250 -0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b8">
+          <pose>0.0060 0.0250 -0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b9">
+          <pose>0.0060 0.1250 -0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b10">
+          <pose>0.0060 0.0000 -0.1250 0 0 0</pose>
+          <geometry><box><size>0.002 0.3020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="aruco_3_SE"><static>true</static>
+      <pose>2.8550 -2.8550 0.42 0 0 2.356194</pose>
+      <link name="link">
+        <visual name="white">
+          <geometry><box><size>0.01 0.400 0.400</size></box></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><emissive>0.5 0.5 0.5 1</emissive></material>
+        </visual>
+        <visual name="b0">
+          <pose>0.0060 0.0000 0.1250 0 0 0</pose>
+          <geometry><box><size>0.002 0.3020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b1">
+          <pose>0.0060 -0.1250 0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b2">
+          <pose>0.0060 0.0000 0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.1020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b3">
+          <pose>0.0060 0.1250 0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b4">
+          <pose>0.0060 -0.1250 0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b5">
+          <pose>0.0060 0.0000 0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.1020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b6">
+          <pose>0.0060 0.1250 0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.0520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b7">
+          <pose>0.0060 -0.1000 -0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.1020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b8">
+          <pose>0.0060 0.0750 -0.0250 0 0 0</pose>
+          <geometry><box><size>0.002 0.1520 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b9">
+          <pose>0.0060 -0.1000 -0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.1020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b10">
+          <pose>0.0060 0.1000 -0.0750 0 0 0</pose>
+          <geometry><box><size>0.002 0.1020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+        <visual name="b11">
+          <pose>0.0060 0.0000 -0.1250 0 0 0</pose>
+          <geometry><box><size>0.002 0.3020 0.0520</size></box></geometry>
+          <material><ambient>0 0 0 1</ambient><diffuse>0 0 0 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
