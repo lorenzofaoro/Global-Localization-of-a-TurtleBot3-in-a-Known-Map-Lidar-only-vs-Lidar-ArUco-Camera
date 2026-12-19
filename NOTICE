@@ -1,0 +1,14 @@
+robot_localizer
+Copyright (c) 2026 Lorenzo Faoro
+
+This project is licensed under the MIT License (see LICENSE), with the
+following exception.
+
+Third-party file
+----------------
+urdf/waffle_camera.sdf.xacro is derived from nav2_minimal_tb3_sim
+(urdf/gz_waffle.sdf.xacro), Copyright Open Navigation LLC / Open Source
+Robotics Foundation, licensed under the Apache License, Version 2.0
+(http://www.apache.org/licenses/LICENSE-2.0).
+The only modification is the added RGB camera sensor ("rgb_camera" in
+camera_link). This file remains under the Apache License, Version 2.0.
